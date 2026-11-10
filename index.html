@@ -1,10 +1,16 @@
 <!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prada 女裝目錄</title><link rel="stylesheet" href="style.css?v=11"></head><body>
+<title>Prada 目錄</title><link rel="stylesheet" href="style.css?v=12"></head><body>
 <header>
-<h1 id="pageTitle">PRADA 女裝目錄</h1>
+<h1 id="pageTitle">PRADA 目錄</h1>
+<div class="gender" id="gender">
+  <button type="button" data-g="women" class="on">女裝</button>
+  <button type="button" data-g="men">男裝</button>
+</div>
 <div class="dept" id="dept">
   <button type="button" data-d="bags" class="on">手袋</button>
   <button type="button" data-d="rtw">成衣</button>
+  <button type="button" data-d="shoes">鞋履</button>
+  <button type="button" data-d="jewelry">首飾</button>
 </div>
 <div class="filters">
 <input id="q" type="search" placeholder="搜尋名稱或貨號">
@@ -21,25 +27,40 @@
 <select id="matCat"><option value="">全部物料</option></select>
 <select id="leatherType" hidden><option value="">全部皮革類型</option></select>
 <select id="bottomLen" hidden><option value="">全部長度</option></select>
+<select id="shoeSize" hidden><option value="">全部尺碼</option></select>
 <select id="price"><option value="">全部價錢</option><option value="0-10000">HK$10,000 以下</option><option value="10000-20000">HK$10,000–20,000</option><option value="20000-30000">HK$20,000–30,000</option><option value="30000-50000">HK$30,000–50,000</option><option value="50000-9999999">HK$50,000 以上</option></select>
-<select id="sort"><option value="sleeve">預設（無袖→短袖→長袖）</option><option value="">不排序</option><option value="pa">價錢由低至高</option><option value="pd">價錢由高至低</option></select>
+<select id="sort"><option value="sleeve">預設</option><option value="">不排序</option><option value="pa">價錢由低至高</option><option value="pd">價錢由高至低</option></select>
 </div>
 </header>
 <div class="count" id="count">載入中…</div><div class="grid" id="grid"></div>
 <div class="bar"><span id="n">已揀 0 款</span><button class="clr" id="clr">清除</button><button class="go" id="share">分享俾客人</button></div>
 <script>
 const TABS={
-  bags:[['','全部總類'],['shoulder','肩背包'],['mini','迷你手袋'],['tote','托特包'],['top','手挽包'],['backpack','背囊'],['briefcase','公事包']],
-  rtw:[['','全部總類'],['short_outerwear','短外套'],['long_outerwear','長外套'],['knitwear','針織'],['dresses','連身裙'],['shirts','恤衫與上衣'],['tshirts','T恤與衛衣'],['trousers','長褲與短褲'],['skirts','半身裙'],['denim','牛仔'],['leather_clothing','皮革服裝'],['pajamas','睡衣與內衣'],['underwear_beach','內衣與沙灘裝'],['swimwear','泳裝']]
+  women:{
+    bags:[['','全部總類'],['shoulder','肩背包'],['mini','迷你手袋'],['tote','托特包'],['top','手挽包'],['backpack','背囊'],['briefcase','公事包']],
+    rtw:[['','全部總類'],['short_outerwear','短外套'],['long_outerwear','長外套'],['knitwear','針織'],['dresses','連身裙'],['shirts','恤衫與上衣'],['tshirts','T恤與衛衣'],['trousers','長褲與短褲'],['skirts','半身裙'],['denim','牛仔'],['leather_clothing','皮革服裝'],['pajamas','睡衣與內衣'],['underwear_beach','內衣與沙灘裝'],['swimwear','泳裝']],
+    shoes:[['','全部總類'],['boots','靴子'],['pumps','高跟鞋及芭蕾舞鞋'],['loafers','樂福鞋及繫帶鞋'],['sandals','涼鞋及穆勒鞋'],['sneakers','運動鞋']],
+    jewelry:[['','全部總類'],['earrings','耳環'],['necklace','項鏈'],['bracelet','手鍊'],['ring','戒指'],['brooch','胸針']]
+  },
+  men:{
+    bags:[['','全部總類'],['messenger','郵差包'],['backpack','背包及腰包'],['tote','托特包'],['briefcase','公事包'],['clutch','手包'],['duffel','行李袋']],
+    rtw:[['','全部總類'],['short_outerwear','短外套'],['long_outerwear','長外套'],['knitwear','針織'],['shirts','恤衫'],['tshirts','T恤與 Polo 衫'],['trousers','長褲與短褲'],['jogging','運動服與衛衣'],['denim','牛仔'],['leather_clothing','皮革服裝'],['suits','西裝'],['pajamas','睡衣與內衣'],['swimwear','泳裝']],
+    shoes:[['','全部總類'],['loafers','樂福鞋'],['sneakers','運動鞋'],['boots','靴子'],['laceups','繫帶德比鞋'],['sandals','涼鞋'],['americas_cup',"America's Cup"]],
+    jewelry:[['','全部總類'],['earrings','耳環'],['necklace','項鏈'],['bracelet','手鍊'],['ring','戒指'],['cufflinks','袖扣'],['bolo','領結']]
+  }
 };
+const DEPT_ZH={bags:'手袋',rtw:'成衣',shoes:'鞋履',jewelry:'首飾'};
+const GENDER_ZH={women:'女裝',men:'男裝'};
 const MAT_BAGS=[['leather','皮革'],['nylon','尼龍'],['other','其他']];
+const MAT_SHOES=MAT_BAGS;
 const MAT_RTW=[['leather','皮革'],['wool_cashmere','羊毛／羊絨'],['nylon','尼龍'],['cotton_linen','棉／麻'],['silk_other','絲／其他']];
+const MAT_JEWELRY=[['leather','皮革'],['silver','925 銀飾'],['metal','金屬'],['other','其他']];
+const MAT_DEFS={bags:MAT_BAGS,rtw:MAT_RTW,shoes:MAT_SHOES,jewelry:MAT_JEWELRY};
 const LEATHER_TYPES=[['saffiano','Saffiano'],['nappa','Nappa'],['vernice','Vernice'],['suede','Suede'],['other_leather','其他皮革']];
 const BOTTOM_TABS=new Set(['trousers','skirts','denim']);
 const BOTTOM_LENS=[['short','短'],['long','長']];
 const SLEEVE_ORDER={sleeveless:0,short:1,long:2,unknown:3};
 const COLOR_RANK={};
-/* Preferred color order: 黑白紅橙黃綠藍紫金銀, then leftovers */
 const COLOR_ORDER=[
   {group:'黑色',label:'黑',hex:'#111111'},
   {group:'白色',label:'白',hex:'#ffffff'},
@@ -62,8 +83,8 @@ const COLOR_REST=[
 ];
 const COLOR_HEX={};
 [...COLOR_ORDER,...COLOR_REST].forEach((c,i)=>{COLOR_HEX[c.group]=c.hex; COLOR_RANK[c.group]=i;});
-const DATA_VER='20261015outerv11';
-let ALL=[],P=[],dept='bags',tab='',matCat='',leatherType='',bottomLen='',sel=new Set(JSON.parse(localStorage.getItem('sel')||'[]'));
+const DATA_VER='20261110v12';
+let ALL=[],P=[],gender='women',dept='bags',tab='',matCat='',leatherType='',bottomLen='',shoeSize='',sel=new Set(JSON.parse(localStorage.getItem('sel')||'[]'));
 const $=id=>document.getElementById(id),fmt=n=>'HK$ '+n.toLocaleString('en');
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function matCatOf(p){return p.primary_material_category||''}
@@ -80,10 +101,18 @@ function matLabel(p){
     }
     return m[matCatOf(p)]||(p.material||'');
   }
+  if(p.department==='jewelry'){
+    if(matCatOf(p)==='silver') return '925 銀飾';
+    if(matCatOf(p)==='metal') return '金屬';
+    if(matCatOf(p)==='other') return '其他';
+  }
   if(matCatOf(p)==='nylon') return '尼龍';
   if(matCatOf(p)==='other') return '其他';
-  const m={saffiano:'Saffiano',nappa:'Nappa',vernice:'Vernice',suede:'Suede',other_leather:'皮革'};
-  return m[leatherOf(p)]||'皮革';
+  if(matCatOf(p)==='leather'){
+    const m={saffiano:'Saffiano',nappa:'Nappa',vernice:'Vernice',suede:'Suede',other_leather:'皮革'};
+    return m[leatherOf(p)]||'皮革';
+  }
+  return p.material||'';
 }
 function fillSelect(id,vals){
   const el=$(id), cur=el.value;
@@ -145,13 +174,19 @@ function rebuildColorSelect(){
 function rebuildCatSelect(){
   const el=$('cat');
   const prev=tab;
+  const defs=(TABS[gender]&&TABS[gender][dept])||[['','全部總類']];
+  const counts={};
+  P.forEach(p=>(p.subcats||[]).forEach(k=>{counts[k]=(counts[k]||0)+1;}));
   el.innerHTML='';
-  TABS[dept].forEach(([k,l])=>el.add(new Option(l,k)));
+  defs.forEach(([k,l])=>{
+    if(!k || counts[k]) el.add(new Option(l,k));
+  });
   if(prev && ![...el.options].some(o=>o.value===prev)) tab='';
   el.value=tab;
 }
+function matDefs(){return MAT_DEFS[dept]||MAT_BAGS;}
 function rebuildMatSelects(){
-  const defs=dept==='bags'?MAT_BAGS:MAT_RTW;
+  const defs=matDefs();
   const catCounts=countBy(P, matCatOf);
   const matEl=$('matCat');
   const prevMat=matCat;
@@ -204,24 +239,77 @@ function rebuildBottomSelect(){
   el.value=bottomLen;
   el.hidden=el.options.length<=1;
 }
-function setDept(d){
-  dept=d;
-  tab='';
-  bottomLen='';
-  [...$('dept').children].forEach(b=>b.classList.toggle('on',b.getAttribute('data-d')===dept));
-  P=ALL.filter(p=>p.department===dept);
+function sizeKey(s){
+  const sl=String(s||'').replace(',','.').replace(/\s/g,'');
+  const order={XXS:0,XS:1,S:2,M:3,L:4,XL:5,XXL:6,XXXL:7};
+  if(sl.toUpperCase() in order) return [0,order[sl.toUpperCase()]];
+  const n=parseFloat(sl);
+  return isNaN(n)?[2,0]:[1,n];
+}
+function rebuildSizeSelect(){
+  const el=$('shoeSize');
+  const show=dept==='shoes';
+  if(!show){
+    el.hidden=true;
+    shoeSize='';
+    return;
+  }
+  const set=new Set();
+  P.forEach(p=>(p.sizes||[]).forEach(s=>set.add(s)));
+  const sizes=[...set].sort((a,b)=>{
+    const A=sizeKey(a),B=sizeKey(b);
+    return A[0]-B[0]||A[1]-B[1]||String(a).localeCompare(String(b));
+  });
+  const prev=shoeSize;
+  el.innerHTML='';
+  el.add(new Option('全部尺碼',''));
+  sizes.forEach(s=>el.add(new Option(s,s)));
+  if(prev && ![...el.options].some(o=>o.value===prev)) shoeSize='';
+  el.value=shoeSize;
+  el.hidden=sizes.length===0;
+}
+function rebuildSort(){
+  const el=$('sort'), cur=el.value;
+  el.innerHTML='';
+  el.add(new Option(dept==='rtw'?'預設（無袖→短袖→長袖）':'預設（相近顏色）','sleeve'));
+  el.add(new Option('不排序',''));
+  el.add(new Option('價錢由低至高','pa'));
+  el.add(new Option('價錢由高至低','pd'));
+  if([...el.options].some(o=>o.value===cur)) el.value=cur;
+  else el.value='sleeve';
+}
+function titles(){
+  const g=GENDER_ZH[gender]||'', d=DEPT_ZH[dept]||'';
+  document.title='Prada '+g+d+'目錄';
+  $('pageTitle').textContent='PRADA '+g+d+'目錄';
+}
+function applyFiltersReset(){
+  P=ALL.filter(p=>(p.gender||'women')===gender && p.department===dept);
   rebuildCatSelect();
   fillSelect('line',P.map(p=>p.line));
   rebuildColorSelect();
-  document.title=dept==='bags'?'Prada 女裝手袋目錄':'Prada 女裝成衣目錄';
-  $('pageTitle').textContent=dept==='bags'?'PRADA 女裝手袋目錄':'PRADA 女裝成衣目錄';
-  const allowed=(dept==='bags'?MAT_BAGS:MAT_RTW).map(([k])=>k);
+  const allowed=matDefs().map(([k])=>k);
   if(matCat && !allowed.includes(matCat)){ matCat=''; leatherType=''; }
   rebuildMatSelects();
+  rebuildSort();
+  titles();
   render();
 }
+function setGender(g){
+  gender=g;
+  tab=''; bottomLen=''; shoeSize='';
+  [...$('gender').children].forEach(b=>b.classList.toggle('on',b.getAttribute('data-g')===gender));
+  applyFiltersReset();
+}
+function setDept(d){
+  dept=d;
+  tab=''; bottomLen=''; shoeSize='';
+  [...$('dept').children].forEach(b=>b.classList.toggle('on',b.getAttribute('data-d')===dept));
+  applyFiltersReset();
+}
 fetch('data.json?v='+DATA_VER).then(r=>{if(!r.ok)throw new Error('load');return r.json()}).then(d=>{
- ALL=(d.products||[]).map(p=>{if(!p.department)p.department='bags';return p;});
+ ALL=(d.products||[]).map(p=>{if(!p.department)p.department='bags';if(!p.gender)p.gender='women';return p;});
+ $('gender').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;setGender(b.getAttribute('data-g'))});
  $('dept').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;setDept(b.getAttribute('data-d'))});
  $('cat').addEventListener('change',()=>{tab=$('cat').value||'';if(!BOTTOM_TABS.has(tab))bottomLen='';render()});
  $('matCat').addEventListener('change',()=>{
@@ -231,7 +319,8 @@ fetch('data.json?v='+DATA_VER).then(r=>{if(!r.ok)throw new Error('load');return 
    render();
  });
  $('leatherType').addEventListener('change',()=>{leatherType=$('leatherType').value||'';render()});
-  $('bottomLen').addEventListener('change',()=>{bottomLen=$('bottomLen').value||'';render()});
+ $('bottomLen').addEventListener('change',()=>{bottomLen=$('bottomLen').value||'';render()});
+ $('shoeSize').addEventListener('change',()=>{shoeSize=$('shoeSize').value||'';render()});
  $('colorBtn').addEventListener('click',e=>{
    e.stopPropagation();
    const open=$('colorMenu').hidden;
@@ -248,28 +337,38 @@ fetch('data.json?v='+DATA_VER).then(r=>{if(!r.ok)throw new Error('load');return 
    if(!e.target.closest('#colorWrap')) closeColorMenu();
  });
  ['q','line','price','sort'].forEach(i=>$(i).addEventListener('input',render));
- setDept('bags');
+ setGender('women');
 }).catch(()=>{$('count').textContent='載入失敗，請重新整理';});
 function colorRank(p){
   const g=p.color_group||'';
-  return g in COLOR_RANK ? COLOR_RANK[g] : 100+g.charCodeAt(0);
+  return g in COLOR_RANK ? COLOR_RANK[g] : 100+(g.charCodeAt?g.charCodeAt(0):0);
 }
 function sleeveRank(p){
   return SLEEVE_ORDER[sleeveOf(p)] ?? 3;
 }
 function lengthRank(p){
-  // short first, then long, then unknown/none
   const v=owOf(p)||bottomOf(p)||'';
   if(v==='short') return 0;
   if(v==='long') return 1;
   return 2;
 }
 function defaultSort(a,b){
-  // 無袖→短袖→長袖, then short→long garment, then similar colors
   return (sleeveRank(a)-sleeveRank(b)) || (lengthRank(a)-lengthRank(b)) || (colorRank(a)-colorRank(b)) || ((a.price||0)-(b.price||0));
+}
+function sizesText(p){
+  const s=p.sizes||[];
+  if(!s.length) return '';
+  if(s.length<=8) return ' · 尺碼 '+s.join('、');
+  return ' · 尺碼 '+s[0]+'–'+s[s.length-1];
+}
+function hexOf(p){
+  const raw=p.color_hex||'#ccc';
+  const part=raw.split('#').filter(Boolean)[0];
+  return part?('#'+part):'#ccc';
 }
 function render(){
  rebuildBottomSelect();
+ rebuildSizeSelect();
  const q=$('q').value.trim().toLowerCase(),[lo,hi]=($('price').value||'0-9999999').split('-').map(Number);
  let r=P.filter(p=>{
   if(tab && !(p.subcats||[]).includes(tab)) return false;
@@ -278,15 +377,16 @@ function render(){
   if(matCat && matCatOf(p)!==matCat) return false;
   if(leatherType && !(matCatOf(p)==='leather' && leatherOf(p)===leatherType)) return false;
   if(bottomLen && bottomOf(p)!==bottomLen) return false;
+  if(shoeSize && !(p.sizes||[]).includes(shoeSize)) return false;
   if(!(p.price>=lo && p.price<hi)) return false;
-  if(q && !(p.name_en+' '+p.name_zh+' '+p.code+' '+p.color_zh+' '+p.color_en+(p.material||'')).toLowerCase().includes(q)) return false;
+  if(q && !(p.name_en+' '+p.name_zh+' '+p.code+' '+p.color_zh+' '+p.color_en+(p.material||'')+(p.sizes||[]).join(' ')).toLowerCase().includes(q)) return false;
   return true;
  });
  const sv=$('sort').value;
  if(sv==='pa') r.sort((a,b)=>a.price-b.price);
  else if(sv==='pd') r.sort((a,b)=>b.price-a.price);
  else if(sv==='sleeve') r.sort(defaultSort);
- const label=dept==='bags'?'手袋':'成衣';
+ const label=DEPT_ZH[dept]||'';
  $('count').textContent=r.length?`共 ${r.length} 款${label}`:`呢個篩選冇貨品（0 款）`;
  $('grid').innerHTML=r.length?r.map(p=>{
   let lenTag='';
@@ -295,13 +395,14 @@ function render(){
   else if(bottomOf(p)==='short') lenTag=(p.subcats||[]).includes('skirts')?' · 短裙':' · 短褲';
   else if(bottomOf(p)==='long') lenTag=(p.subcats||[]).includes('skirts')?' · 長裙':' · 長褲';
   const sl=sleeveOf(p);
-  const slTag=sl==='sleeveless'?' · 無袖':sl==='short'?' · 短袖':sl==='long'?' · 長袖':'';
+  const slTag=dept==='rtw'?(sl==='sleeveless'?' · 無袖':sl==='short'?' · 短袖':sl==='long'?' · 長袖':''):'';
+  const sizeTag=dept==='bags'&&p.size?(' · '+esc(p.size)):(dept==='shoes'?esc(sizesText(p)):'');
   return `<div class="card${sel.has(p.code)?' sel':''}" data-c="${p.code}">
  <label><input type="checkbox" ${sel.has(p.code)?'checked':''}> 揀</label>
  <a href="${p.url}" target="_blank"><img loading="lazy" src="${p.image}" alt=""></a><div class="b">
  <div class="nm">${esc(p.name_zh)}</div><div class="cd">${p.code}</div>
- <div><span class="dot" style="background:${(p.color_hex||'#ccc').split('#')[1]?('#'+(p.color_hex||'').split('#').filter(Boolean)[0]):'#ccc'}"></span>${esc(p.color_zh)}${p.size?' · '+esc(p.size):''}</div>
- <div style="color:#666">${esc(p.line||(p.subcat_zh||[])[0]||'')}${(p.line||(p.subcat_zh||[])[0]||p.material||matCatOf(p))?' · ':''}${esc(p.material||matLabel(p))}${lenTag}${dept==='rtw'?slTag:''}</div>
+ <div><span class="dot" style="background:${hexOf(p)}"></span>${esc(p.color_zh)}${sizeTag}</div>
+ <div style="color:#666">${esc(p.line||(p.subcat_zh||[])[0]||'')}${(p.line||(p.subcat_zh||[])[0]||p.material||matCatOf(p))?' · ':''}${esc(p.material||matLabel(p))}${lenTag}${slTag}</div>
  <div class="pr">${fmt(p.price)}</div></div></div>`;
  }).join(''):'<div class="empty">試吓撳「全部物料」，或者改其他篩選。</div>';
  upd();

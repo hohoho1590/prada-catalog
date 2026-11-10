@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build unified data.json from raw_bags.json + raw_rtw.json (Women's Bags + RTW)."""
+"""Build unified data.json from raw Prada HK dumps (women + men, 4 departments)."""
 import json
 import re
 import collections as C
 from datetime import date
 from pathlib import Path
 
-SUB_BAGS = {
+# --- Official subcategory maps (Prada HK menu IDs) ---
+SUB_BAGS_W = {
     "10067HK": ("top", "手挽包"),
     "10066HK": ("shoulder", "肩背包"),
     "10065HK": ("mini", "迷你手袋"),
@@ -14,8 +15,14 @@ SUB_BAGS = {
     "10063HK": ("backpack", "背囊"),
     "10064HK": ("briefcase", "公事包"),
 }
-
-SUB_RTW = {
+SUB_BAGS_M = {
+    "10144HK": ("backpack", "背包及腰包"),
+    "10147HK": ("messenger", "郵差包"),
+    "10148HK": ("tote", "托特包"),
+    "10145HK": ("briefcase", "公事包"),
+    "10146HK": ("clutch", "手包"),
+}
+SUB_RTW_W = {
     "10056HK": ("outerwear", "外套"),
     "10052HK": ("jackets", "外套與大衣"),
     "10054HK": ("knitwear", "針織"),
@@ -30,15 +37,43 @@ SUB_RTW = {
     "10750HK": ("underwear_beach", "內衣與沙灘裝"),
     "10610HK": ("swimwear", "泳裝"),
 }
+SUB_RTW_M = {
+    "10136HK": ("outerwear", "外套"),
+    "10132HK": ("jackets", "外套與大衣"),
+    "10134HK": ("knitwear", "針織"),
+    "10138HK": ("shirts", "恤衫"),
+    "10142HK": ("tshirts", "T恤與 Polo 衫"),
+    "10141HK": ("trousers", "長褲與短褲"),
+    "10133HK": ("jogging", "運動服與衛衣"),
+    "10135HK": ("leather_clothing", "皮革服裝"),
+    "10131HK": ("denim", "牛仔"),
+    "10139HK": ("suits", "西裝"),
+    "10137HK": ("pajamas", "睡衣與內衣"),
+}
+SUB_SHOES_W = {
+    "10071HK": ("boots", "靴子"),
+    "10075HK": ("pumps", "高跟鞋及芭蕾舞鞋"),
+    "10074HK": ("loafers", "樂福鞋及繫帶鞋"),
+    "10720HK": ("sandals", "涼鞋及穆勒鞋"),
+    "10078HK": ("sneakers", "運動鞋"),
+}
+SUB_SHOES_M = {
+    "10153HK": ("loafers", "樂福鞋"),
+    "10155HK": ("sneakers", "運動鞋"),
+    "10150HK": ("boots", "靴子"),
+    "10152HK": ("laceups", "繫帶德比鞋"),
+    "10154HK": ("sandals", "涼鞋"),
+    "10297HK": ("americas_cup", "America's Cup"),
+}
 
 LEATHER_MARKERS = (
     "leather", "calf", "nappa", "saffiano", "vernice", "suede", "patent",
     "cuir", "vitello", "vit.", "daino", "crocodile", "nubuck", "brushed",
-    "cuoio", "皮革",
+    "cuoio", "皮革", "nabuk", "kidskin", "deer", "spazzolato",
 )
 OTHER_FABRIC = (
     "linen", "denim", "corduroy", "satin", "velvet", "silk", "canvas",
-    "cotton", "raffia", "straw", "duchesse", "weave", "grass", "wicker",
+    "cotton", "raffia", "straw", "duchesse", "weave", "grass", "wicker", "hemp",
 )
 
 OUTERWEAR_SUBS = {"outerwear", "jackets", "leather_clothing"}
@@ -46,13 +81,8 @@ OUTERWEAR_GARMENT = (
     "jacket", "coat", "raincoat", "parka", "cape", "blouson", "bomber",
     "trench", "caban", "vest", "blazer", "anorak", "peacoat", "hoodie",
 )
-# Estimated women's outerwear sleeve length (cm) on the same scale as ProductHeight.
-# API has body height only; ~75cm best matches named jacket vs coat on this catalog.
 EST_SLEEVE_CM = 75.0
-SLEEVE_TOLERANCE = 0.10  # within 10% of sleeve → short
-
-TROUSERS_SUBS = {"trousers", "denim"}  # denim may include jeans; length only if pant-like
-SKIRTS_SUBS = {"skirts"}
+SLEEVE_TOLERANCE = 0.10
 
 
 def dim(h):
@@ -79,6 +109,21 @@ def material_display(h):
     if " - " in raw:
         return raw.split(" - ", 1)[1]
     return raw
+
+
+def category_ids(h):
+    """Prefer Categories; fall back to CategoriesEnriched IDs if Categories is empty."""
+    cats = list(h.get("Categories") or [])
+    if cats:
+        return cats
+    out = []
+    for c in h.get("CategoriesEnriched") or []:
+        if not isinstance(c, str):
+            continue
+        cid = c.split("|", 1)[0]
+        if cid and cid not in out:
+            out.append(cid)
+    return out
 
 
 def leather_subtype(blob):
@@ -132,14 +177,13 @@ def classify_bags(material, name_en, material_group, raw=""):
 
     is_leather = (
         group in ("皮革", "進口皮革")
-        or group_l in ("leather", "sheepskin")
+        or group_l in ("leather", "sheepskin", "exotic leathers")
         or any(x in blob for x in LEATHER_MARKERS)
     )
     if is_leather:
         return "leather", leather_subtype(blob)
 
     return "other", None
-
 
 
 def classify_rtw(material, name_en, material_group, raw=""):
@@ -158,8 +202,7 @@ def classify_rtw(material, name_en, material_group, raw=""):
     blob = f"{mat} {name} {group} {raw}".lower()
     group_l = group.lower()
 
-    # Prefer MaterialGroup when present (cleanest signal on RTW)
-    if group in ("皮革", "綿羊皮") or group_l in ("leather", "sheepskin"):
+    if group in ("皮革", "綿羊皮", "進口皮革") or group_l in ("leather", "sheepskin", "exotic leathers"):
         return "leather", leather_subtype(blob)
     if group in ("羊毛", "羊絨") or group_l in ("wool", "cashmere"):
         return "wool_cashmere", None
@@ -170,7 +213,6 @@ def classify_rtw(material, name_en, material_group, raw=""):
     if group in ("絲", "絲綢", "人造絲", "粘膠纖維") or group_l in ("silk", "viscose"):
         return "silk_other", None
 
-    # Fallback on material / name text
     if any(x in blob for x in ("re-nylon", "re nylon", "nylon", "vela", "tessuto")):
         return "nylon", None
     if any(x in blob for x in LEATHER_MARKERS) or "shearling" in blob or "montone" in blob:
@@ -178,7 +220,6 @@ def classify_rtw(material, name_en, material_group, raw=""):
     if any(x in blob for x in ("cashmere", "wool", "mohair", "alpaca", "camel", "tweed", "cashwool", "lana", "re-wool")):
         return "wool_cashmere", None
     if any(x in blob for x in ("cotton", "denim", "linen", "chino", "canvas", "poplin", "popeline", "piquet", "chambray", "gabardine")):
-        # gabardine can be nylon-tech; if nylon not caught above, cotton default OK for cotton gabardine
         if "nylon" in blob:
             return "nylon", None
         return "cotton_linen", None
@@ -186,6 +227,72 @@ def classify_rtw(material, name_en, material_group, raw=""):
         return "silk_other", None
 
     return "silk_other", None
+
+
+def classify_shoes(material, name_en, material_group, raw=""):
+    """Shoes: 皮革 / 尼龍 / 其他 (+ leather subtypes), from real MaterialGroup mix."""
+    mat = material or ""
+    name = name_en or ""
+    group = (material_group or "").strip()
+    blob = f"{mat} {name} {group} {raw}".lower()
+    group_l = group.lower()
+
+    if (
+        "re-nylon" in blob
+        or "re nylon" in blob
+        or "nylon" in blob
+        or "mesh" in blob
+        or group_l == "nylon"
+        or group == "尼龍"
+    ):
+        return "nylon", None
+
+    is_leather = (
+        group in ("皮革", "進口皮革")
+        or group_l in ("leather", "sheepskin", "exotic leathers")
+        or any(x in blob for x in LEATHER_MARKERS)
+    )
+    if is_leather:
+        return "leather", leather_subtype(blob)
+
+    return "other", None
+
+
+def classify_jewelry(material, name_en, material_group, raw=""):
+    """Jewelry: 皮革 / 925 銀飾 / 金屬 / 其他."""
+    mat = material or ""
+    name = name_en or ""
+    group = (material_group or "").strip()
+    blob = f"{mat} {name} {group} {raw}".lower()
+    group_l = group.lower()
+
+    if (
+        group in ("925 銀飾",)
+        or group_l in ("925 silver",)
+        or "ag925" in blob
+        or "ag.925" in blob
+        or "sterling" in blob
+    ):
+        return "silver", None
+
+    is_leather = (
+        group in ("皮革", "進口皮革")
+        or group_l in ("leather", "sheepskin", "exotic leathers")
+        or any(x in blob for x in LEATHER_MARKERS)
+    )
+    if is_leather:
+        return "leather", leather_subtype(blob)
+
+    if (
+        "crystal" in blob
+        or group == "面料"
+        or group_l in ("fabric", "cotton")
+        or "crochet" in blob
+    ):
+        return "other", None
+
+    # Remaining "Other Materials" are metal / enamel / pearls-on-metal
+    return "metal", None
 
 
 def product_height_cm(h):
@@ -211,7 +318,6 @@ def classify_sleeve(name_en):
         return "sleeveless"
     if any(w in n for w in ("tank top", "tank ", " tank", "camisole", "halter", "gilet")):
         return "sleeveless"
-    # vest as garment (not investment) — outerwear/knit vest
     if re.search(r"\bvest\b", n):
         return "sleeveless"
     if any(
@@ -276,6 +382,13 @@ def is_outerwear_garment(name_en, subcats):
     if subs & {"outerwear", "jackets"}:
         return True
     if "leather_clothing" in subs and any(w in name for w in OUTERWEAR_GARMENT):
+        return True
+    # Official category sometimes missing; still classify clear outerwear names
+    if any(w in name for w in OUTERWEAR_GARMENT):
+        if any(w in name for w in ("dress", "skirt", "trouser", "pant", "shirt")) and not any(
+            w in name for w in ("jacket", "coat", "cape", "hoodie", "blouson", "bomber")
+        ):
+            return False
         return True
     return False
 
@@ -358,12 +471,10 @@ def classify_bottom_length(name_en, subcats, height_cm=None, kind="trousers"):
     if kind == "trousers":
         if "trousers" not in subs and "denim" not in subs:
             return None
-        # Only pant-like denim; skip jackets/shirts wrongly tagged
         if "denim" in subs and "trousers" not in subs:
             if not any(w in name for w in ("jean", "pant", "trouser", "short", "bermuda", "chino", "jogger")):
                 return None
-        # Name first (Bermudas mis-tagged with long height exist)
-        if any(w in name for w in ("short", "shorts", "bermuda", "bermudas", "hot pant")):
+        if any(w in name for w in ("short", "shorts", "bermuda", "bermudas", "hot pant", "swim trunk")):
             return "short"
         if any(w in name for w in ("pant", "trouser", "jogger", "legging", "chino", "jean")):
             return "long"
@@ -381,20 +492,141 @@ def classify_bottom_length(name_en, subcats, height_cm=None, kind="trousers"):
         if any(w in name for w in ("midi", "maxi", "full skirt", "full-skirt")):
             return "long"
         if height_cm is not None:
-            # minis ~32–45; knee/midi ~60–85; long midi ~120
             return "short" if height_cm < 55 else "long"
         return "unknown"
 
     return None
 
 
-def build_product(h, department, sub_map, default_sub_zh, ow_map=None):
+def infer_rtw_subcats(name_en, gender):
+    """Fill official-category gaps from the product name."""
+    n = (name_en or "").lower()
+    tee_zh = "T恤與 Polo 衫" if gender == "men" else "T恤與衛衣"
+    shirt_zh = "恤衫" if gender == "men" else "恤衫與上衣"
+    if any(w in n for w in ("swim trunk", "swimwear", "bikini", "swimsuit", "swimming")):
+        return [("swimwear", "泳裝")]
+    if any(w in n for w in ("cardigan", "sweater", "turtleneck", "crew-neck", "v-neck", "boat-neck", "knit")):
+        if "polo" in n and "sweater" not in n:
+            return [("tshirts", tee_zh)]
+        return [("knitwear", "針織")]
+    if "polo" in n:
+        return [("tshirts", tee_zh)]
+    if any(w in n for w in ("t-shirt", "tshirt", "sweatshirt")):
+        return [("tshirts", tee_zh)]
+    if "shirt" in n and not any(w in n for w in ("jacket", "coat")):
+        return [("shirts", shirt_zh)]
+    if any(w in n for w in ("pant", "trouser", "bermuda", "chino", "jogger")):
+        return [("trousers", "長褲與短褲")]
+    if "jean" in n or "denim" in n:
+        return [("denim", "牛仔")]
+    if any(w in n for w in ("dress",)):
+        return [("dresses", "連身裙")]
+    if "skirt" in n:
+        return [("skirts", "半身裙")]
+    return []
 
-    cats = h.get("Categories") or []
+
+def infer_shoe_subcats(name_en, gender):
+    n = (name_en or "").lower()
+    out = []
+    if "america" in n and "cup" in n:
+        if gender == "men":
+            out.append(("americas_cup", "America's Cup"))
+    if any(w in n for w in ("sneaker", "trainer")):
+        out.append(("sneakers", "運動鞋"))
+    elif any(w in n for w in ("sandal", "mule", "slide", "flip-flop", "flip flop")):
+        label = "涼鞋及穆勒鞋" if gender == "women" else "涼鞋"
+        out.append(("sandals", label))
+    elif any(w in n for w in ("bootie", "boot")):
+        out.append(("boots", "靴子"))
+    elif any(w in n for w in ("pump", "ballerina", "slingback", "stiletto", "heel")):
+        out.append(("pumps", "高跟鞋及芭蕾舞鞋"))
+    elif "loafer" in n:
+        label = "樂福鞋及繫帶鞋" if gender == "women" else "樂福鞋"
+        out.append(("loafers", label))
+    elif any(w in n for w in ("lace-up", "lace up", "derby", "oxford")):
+        if gender == "men":
+            out.append(("laceups", "繫帶德比鞋"))
+        else:
+            out.append(("loafers", "樂福鞋及繫帶鞋"))
+    return out
+
+
+def infer_bag_subcats(name_en, gender):
+    n = (name_en or "").lower()
+    if "duffel" in n or "duffle" in n or "travel bag" in n:
+        return [("duffel", "行李袋")]
+    if gender == "men":
+        if "messenger" in n:
+            return [("messenger", "郵差包")]
+        if "clutch" in n or "pouch" in n:
+            return [("clutch", "手包")]
+        if "backpack" in n or "belt bag" in n:
+            return [("backpack", "背包及腰包")]
+        if "tote" in n:
+            return [("tote", "托特包")]
+        if "briefcase" in n or "work bag" in n:
+            return [("briefcase", "公事包")]
+    return []
+
+
+def jewelry_subcats(name_en):
+    n = (name_en or "").lower()
+    if "cufflink" in n:
+        return [("cufflinks", "袖扣")]
+    if "bolo" in n:
+        return [("bolo", "領結")]
+    if "brooch" in n or "pin" in n and "safety pin" in n:
+        return [("brooch", "胸針")]
+    if "brooch" in n:
+        return [("brooch", "胸針")]
+    if "earring" in n:
+        return [("earrings", "耳環")]
+    if any(w in n for w in ("necklace", "choker", "pendant")):
+        return [("necklace", "項鏈")]
+    if "bracelet" in n or "bangle" in n:
+        return [("bracelet", "手鍊")]
+    if "ring" in n:
+        return [("ring", "戒指")]
+    return []
+
+
+def size_sort_key(s):
+    sl = (s or "").replace(",", ".").replace(" ", "")
+    order = {"XXS": 0, "XS": 1, "S": 2, "M": 3, "L": 4, "XL": 5, "XXL": 6, "XXXL": 7, "TU": 99}
+    if sl.upper() in order:
+        return (0, order[sl.upper()], s)
+    try:
+        return (1, float(sl), s)
+    except ValueError:
+        return (2, 0, s)
+
+
+def extract_sizes(h):
+    labels = []
+    for s in h.get("availableSizes") or []:
+        if isinstance(s, dict) and s.get("label") and s["label"] != "TU":
+            labels.append(s["label"])
+    if not labels:
+        sg = h.get("SizeGroup") or {}
+        if isinstance(sg, dict):
+            for x in sg.get("zh_HK") or sg.get("en_GB") or []:
+                if x and x != "TU":
+                    labels.append(x)
+    # unique, sorted
+    seen = []
+    for x in labels:
+        if x not in seen:
+            seen.append(x)
+    return sorted(seen, key=size_sort_key)
+
+
+def build_product(h, gender, department, sub_map, default_sub_zh, ow_map=None):
+    cats = category_ids(h)
     subs = [sub_map[c] for c in sub_map if c in cats]
     col = lambda s: (s or "").split("|||")
     url_path = (h.get("UrlReconstructed") or {}).get("en_GB") or ""
-    url = "https://www.prada.com/hk/en" + url_path
+    url = "https://www.prada.com/hk/en" + url_path if url_path else ""
     m = h.get("Material") if isinstance(h.get("Material"), dict) else {}
     mat_en = (m or {}).get("en_GB") or ""
     raw = (m or {}).get("raw") or ""
@@ -403,20 +635,30 @@ def build_product(h, department, sub_map, default_sub_zh, ow_map=None):
     name_en = g(h, "ProductName", "en_GB")
     raw_for_class = raw if (
         "nylon" in raw.lower() or "vela" in raw.lower() or "tessuto" in raw.lower()
+        or "ag925" in raw.lower() or "ag.925" in raw.lower()
     ) else ""
     height_cm = product_height_cm(h)
     sleeve = classify_sleeve(name_en)
     bottom_len = None
+    ow_len = None
+    sizes = extract_sizes(h) if department in ("shoes", "jewelry", "rtw") else []
+    # Shoes always keep sizes; RTW sizes optional (not shown as primary filter)
+
     if department == "bags":
         cat, lt = classify_bags(mat_en, name_en, material_group, raw_for_class)
-        ow_len = None
-        sleeve = None  # not applicable
-    else:
+        sleeve = None
+        if not subs:
+            subs = infer_bag_subcats(name_en, gender)
+        sub_ids = [s[0] for s in subs]
+        sub_zh_list = [s[1] for s in subs] or [default_sub_zh]
+        sizes = []
+    elif department == "rtw":
         cat, lt = classify_rtw(mat_en, name_en, material_group, raw_for_class)
+        if not subs:
+            subs = infer_rtw_subcats(name_en, gender)
         subcat_ids = [s[0] for s in subs]
         code = h["objectID"]
         ow_len = classify_outerwear_length(name_en, subcat_ids, height_cm, code, ow_map)
-        # trousers / skirts short vs long
         if set(subcat_ids) & {"trousers", "denim"}:
             bottom_len = classify_bottom_length(name_en, subcat_ids, height_cm, "trousers")
         if bottom_len is None and "skirts" in subcat_ids:
@@ -424,15 +666,43 @@ def build_product(h, department, sub_map, default_sub_zh, ow_map=None):
         sub_ids = [s[0] for s in subs]
         sub_zh_list = [s[1] for s in subs] or [default_sub_zh]
         sub_ids, sub_zh_list = apply_outerwear_subcats(sub_ids, sub_zh_list, ow_len, name_en)
+    elif department == "shoes":
+        cat, lt = classify_shoes(mat_en, name_en, material_group, raw_for_class)
+        sleeve = None
+        if not subs:
+            subs = infer_shoe_subcats(name_en, gender)
+        # If official subcats exist but America's Cup is only in the name, add it
+        if gender == "men" and infer_shoe_subcats(name_en, gender):
+            have = {s[0] for s in subs}
+            for pair in infer_shoe_subcats(name_en, gender):
+                if pair[0] not in have:
+                    # only add americas_cup on top of official types
+                    if pair[0] == "americas_cup":
+                        subs.append(pair)
+        sub_ids = [s[0] for s in subs]
+        sub_zh_list = [s[1] for s in subs] or [default_sub_zh]
+    elif department == "jewelry":
+        cat, lt = classify_jewelry(mat_en, name_en, material_group, raw_for_class)
+        sleeve = None
+        subs = jewelry_subcats(name_en) or subs
+        sub_ids = [s[0] for s in subs]
+        sub_zh_list = [s[1] for s in subs] or [default_sub_zh]
+    else:
+        raise ValueError(department)
+
     imgs = h.get("Images") or {}
     plp = imgs.get("PLPBKG") or ""
     image = (plp + "/_jcr_content/renditions/cq5dam.web.hebebed.800.800.jpg") if plp else ""
-    if department == "bags":
-        sub_ids = [s[0] for s in subs]
-        sub_zh_list = [s[1] for s in subs] or [default_sub_zh]
+    gender_label = g(h, "Gender")
+    if isinstance(h.get("Gender"), dict):
+        # Gender is often {"en_GB": ["Woman"], ...}
+        gl = h["Gender"].get("zh_HK") or h["Gender"].get("en_GB") or []
+        if isinstance(gl, list):
+            gender_label = gl[0] if gl else None
     return dict(
         code=h["objectID"],
         model=(h.get("Model") or {}).get("Code") if isinstance(h.get("Model"), dict) else h.get("Model"),
+        gender=gender,
         department=department,
         name_en=name_en,
         name_zh=g(h, "ProductName"),
@@ -447,10 +717,11 @@ def build_product(h, department, sub_map, default_sub_zh, ow_map=None):
         primary_material_category=cat,
         leather_type=lt,
         outerwear_length=ow_len,
-        garment_length=bottom_len,  # short/long for trousers & skirts
-        sleeve_type=sleeve,  # sleeveless/short/long/unknown for RTW
+        garment_length=bottom_len,
+        sleeve_type=sleeve,
         height_cm=height_cm,
-        size=g(h, "BagDimension", "zh_HK"),
+        size=g(h, "BagDimension", "zh_HK") if department == "bags" else None,
+        sizes=sizes,
         dimensions=dim(h),
         subcats=sub_ids,
         subcat_zh=sub_zh_list,
@@ -473,63 +744,83 @@ def load_raw(name):
     return json.load(open(p))
 
 
+SOURCES = [
+    ("raw_women_bags.json", "women", "bags", SUB_BAGS_W, "其他（小袋／吊飾等）",
+     "https://www.prada.com/hk/en/womens/bags/c/10062HK"),
+    ("raw_women_rtw.json", "women", "rtw", SUB_RTW_W, "其他成衣",
+     "https://www.prada.com/hk/en/womens/ready-to-wear/c/10048HK"),
+    ("raw_women_shoes.json", "women", "shoes", SUB_SHOES_W, "其他鞋履",
+     "https://www.prada.com/hk/en/womens/shoes/c/10070HK"),
+    ("raw_women_jewelry.json", "women", "jewelry", {}, "其他首飾",
+     "https://www.prada.com/hk/en/womens/accessories/jewels/c/10621HK"),
+    ("raw_men_bags.json", "men", "bags", SUB_BAGS_M, "其他袋",
+     "https://www.prada.com/hk/en/mens/bags/c/10143HK"),
+    ("raw_men_rtw.json", "men", "rtw", SUB_RTW_M, "其他成衣",
+     "https://www.prada.com/hk/en/mens/ready-to-wear/c/10130HK"),
+    ("raw_men_shoes.json", "men", "shoes", SUB_SHOES_M, "其他鞋履",
+     "https://www.prada.com/hk/en/mens/shoes/c/10149HK"),
+    ("raw_men_jewelry.json", "men", "jewelry", {}, "其他首飾",
+     "https://www.prada.com/hk/en/mens/accessories/jewels/c/10622HK"),
+]
+
+
 def main():
-    bags_raw = load_raw("raw_bags.json") if Path("raw_bags.json").exists() else load_raw("raw.json")
-    rtw_raw = load_raw("raw_rtw.json")
-
     ow_map = load_outerwear_map()
-    bags = [build_product(h, "bags", SUB_BAGS, "其他（小袋／吊飾等）") for h in bags_raw["hits"]]
-    rtw = [build_product(h, "rtw", SUB_RTW, "其他成衣", ow_map) for h in rtw_raw["hits"]]
-
-    seen = set()
+    source_urls = {}
+    by_key = C.Counter()
     out = []
-    for p in bags + rtw:
-        if p["code"] in seen:
-            continue
-        seen.add(p["code"])
-        out.append(p)
+    seen = set()
+    for fname, gender, department, sub_map, default_zh, url in SOURCES:
+        raw = load_raw(fname)
+        source_urls[f"{gender}_{department}"] = url
+        built = [build_product(h, gender, department, sub_map, default_zh, ow_map) for h in raw["hits"]]
+        n = 0
+        for p in built:
+            key = (p["gender"], p["department"], p["code"])
+            if p["code"] in seen and key not in seen:
+                # same SKU listed in two departments: keep both gender+dept rows only if codes clash across depts
+                pass
+            if (p["gender"], p["code"]) in seen:
+                continue
+            seen.add((p["gender"], p["code"]))
+            out.append(p)
+            n += 1
+        by_key[f"{gender}_{department}"] = n
+        print(f"{gender} {department}: {n} (raw {len(raw['hits'])})")
+        print("  subcats", C.Counter(s for o in built for s in o["subcat_zh"]))
+        print("  material", C.Counter(o["primary_material_category"] for o in built))
+        if department == "bags":
+            print("  leather", C.Counter(o["leather_type"] for o in built if o["primary_material_category"] == "leather"))
+        if department == "rtw":
+            ow = [o for o in built if o["outerwear_length"] is not None]
+            print("  outerwear_length", C.Counter(o["outerwear_length"] for o in ow), "n", len(ow))
+            print("  sleeve_type", C.Counter(o["sleeve_type"] for o in built))
+            print("  garment_length", C.Counter(o.get("garment_length") for o in built if o.get("garment_length") is not None))
+        if department == "shoes":
+            print("  leather", C.Counter(o["leather_type"] for o in built if o["primary_material_category"] == "leather"))
+            print("  with sizes", sum(1 for o in built if o["sizes"]))
+        if department == "jewelry":
+            print("  leather", C.Counter(o["leather_type"] for o in built if o["primary_material_category"] == "leather"))
 
+    counts = {
+        "women": {d: by_key[f"women_{d}"] for d in ("bags", "rtw", "shoes", "jewelry")},
+        "men": {d: by_key[f"men_{d}"] for d in ("bags", "rtw", "shoes", "jewelry")},
+    }
     payload = {
-        "source": {
-            "bags": "https://www.prada.com/hk/en/womens/bags/c/10062HK",
-            "rtw": "https://www.prada.com/hk/en/womens/ready-to-wear/c/10048HK",
-            "ui": "short-long-outerwear-v11",
-        },
+        "source": {**source_urls, "ui": "gender-departments-v12"},
         "fetched": date.today().isoformat(),
         "count": len(out),
-        "counts": {"bags": len(bags), "rtw": len(rtw)},
+        "counts": counts,
         "products": out,
     }
     json.dump(payload, open("data.json", "w"), ensure_ascii=False)
-    print("total", len(out), "bags", len(bags), "rtw", len(rtw))
-    print("bags subcats", C.Counter(s for o in bags for s in o["subcat_zh"]))
-    print("rtw subcats", C.Counter(s for o in rtw for s in o["subcat_zh"]))
-    print("rtw subcat ids", C.Counter(s for o in rtw for s in o["subcats"]))
-    print("bags material", C.Counter(o["primary_material_category"] for o in bags))
-    print("rtw material", C.Counter(o["primary_material_category"] for o in rtw))
-    print("bags leather", C.Counter(o["leather_type"] for o in bags if o["primary_material_category"] == "leather"))
-    print(
-        "rtw outerwear_length",
-        C.Counter(o["outerwear_length"] for o in rtw if o["outerwear_length"] is not None),
-    )
-    ow = [o for o in rtw if o["outerwear_length"] is not None]
-    print("outerwear classified", len(ow), C.Counter(o["outerwear_length"] for o in ow))
-    print(
-        "rtw sleeve_type",
-        C.Counter(o["sleeve_type"] for o in rtw),
-    )
-    bottoms = [o for o in rtw if o.get("garment_length") is not None]
-    print(
-        "rtw garment_length (trousers/skirts)",
-        len(bottoms),
-        C.Counter(o["garment_length"] for o in bottoms),
-    )
-    tr = [o for o in rtw if "trousers" in o["subcats"]]
-    sk = [o for o in rtw if "skirts" in o["subcats"]]
-    print("trousers length", C.Counter(o.get("garment_length") for o in tr))
-    print("skirts length", C.Counter(o.get("garment_length") for o in sk))
+    print("total", len(out), "counts", json.dumps(counts, ensure_ascii=False))
     print("missing image", sum(1 for o in out if not o["image"]))
     print("missing price", sum(1 for o in out if not o["price"]))
+    print("missing url", sum(1 for o in out if not o["url"]))
+    print("missing name_zh", sum(1 for o in out if not o["name_zh"]))
+    shoes = [o for o in out if o["department"] == "shoes"]
+    print("shoes missing sizes", sum(1 for o in shoes if not o["sizes"]), "/", len(shoes))
 
 
 if __name__ == "__main__":

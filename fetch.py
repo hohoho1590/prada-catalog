@@ -1,10 +1,24 @@
 #!/usr/bin/env python3
-"""Fetch Women's Bags + Ready-to-wear from Prada HK Algolia into raw_bags.json / raw_rtw.json."""
-import json, urllib.request, time
+"""Fetch Women's + Men's Bags, RTW, Shoes, Jewelry from Prada HK Algolia."""
+import json
+import time
+import urllib.request
 
 A = "OCPT799JD8"
 K = "ff0caf66bf2f4d3b10b59c95711ddaf8"
 INDEX = "PLP_COLOR_PRADA_Online_HK"
+
+# Official Prada HK menu category IDs (Accessories > Jewels for jewelry).
+CATEGORIES = {
+    "women_bags": "10062HK",
+    "women_rtw": "10048HK",
+    "women_shoes": "10070HK",
+    "women_jewelry": "10621HK",
+    "men_bags": "10143HK",
+    "men_rtw": "10130HK",
+    "men_shoes": "10149HK",
+    "men_jewelry": "10622HK",
+}
 
 
 def query(cat, hits_per=100, page=0, ts=None):
@@ -41,11 +55,17 @@ def fetch_all(cat):
 
 
 if __name__ == "__main__":
-    bags = fetch_all("10062HK")
-    rtw = fetch_all("10048HK")
-    json.dump(bags, open("raw_bags.json", "w"), ensure_ascii=False)
-    json.dump(rtw, open("raw_rtw.json", "w"), ensure_ascii=False)
-    # keep raw.json as bags for backwards compatibility
-    json.dump(bags, open("raw.json", "w"), ensure_ascii=False)
-    print("bags", len(bags["hits"]), bags["nbHits"])
-    print("rtw", len(rtw["hits"]), rtw["nbHits"])
+    for key, cat in CATEGORIES.items():
+        data = fetch_all(cat)
+        out = f"raw_{key}.json"
+        json.dump(data, open(out, "w"), ensure_ascii=False)
+        print(key, cat, len(data["hits"]), data["nbHits"], "->", out)
+        if len(data["hits"]) != data["nbHits"]:
+            print("  WARNING count mismatch", key)
+
+    # Backwards-compatible aliases used by older build scripts
+    import shutil
+    shutil.copyfile("raw_women_bags.json", "raw_bags.json")
+    shutil.copyfile("raw_women_rtw.json", "raw_rtw.json")
+    shutil.copyfile("raw_women_bags.json", "raw.json")
+    print("done")

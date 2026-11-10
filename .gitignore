@@ -1,0 +1,8 @@
+raw.json
+raw_*.json
+*.bak
+*.bak2
+*.bak3
+ow_imgs/
+
+__pycache__/
