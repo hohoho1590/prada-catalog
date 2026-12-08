@@ -1,13 +1,13 @@
 # Prada 穿衣配搭短名單（按身形）
 
-更新日期：2026-12-08（香港時間）。貨品來自現行目錄，優先 Green 存貨同官方程式相。
+更新日期：2026-12-08（香港時間）。貨品來自現行目錄，優先 Green 存貨；示意板用官方貨品相參考，生成「無人面着裝」層次效果（非真人試穿、非 3D 虛擬試衣）。
 
-用法：將分享連結直接傳俾客人（WhatsApp／iMessage）；每套附「着埋一齊」合成圖板（官方產品相、無人臉）。
+用法：將分享連結直接傳俾客人（WhatsApp／iMessage）；每套強調 **make Matter 層次**（內搭＋外層＋下身＋袋／鞋），並附「着咗上身」無人面示意板。
 
 ## 點樣按身形講版型
 
-- **偏瘦**：可以用 Oversize／方形寬膊／適度寬鬆加體積；想乾淨利落就走合身。
-- **中等**：直筒／經典最百搭；多數版型都啱，優先穩陣線條。
+- **偏瘦**：可以用 Oversize／方形寬膊／適度寬鬆加體積；想乾淨利落就走合身；外層幫助撑肩線同層次。
+- **中等**：直筒／經典最百搭；多數版型都啱，優先穩陣線條同清楚層次。
 - **偏豐滿**：優先直筒／經典、適度寬鬆、有肩線結構；避免以貼身合身做主軸；深色或同色調、垂直乾淨線條更顯精神。
 
 完整目錄：[Prada 目錄](https://hohoho1590.github.io/prada-catalog/)
@@ -16,234 +16,252 @@
 
 ### 偏瘦
 
-#### Oversize 上身＋修身下身
+#### Oversize 連帽層次
 
-- **點解啱偏瘦**：偏瘦身形用 Oversize 帽衫增加上身體積，下身合身長褲收比例，着出層次又唔會空蕩。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=134734_6103_F0AK9_S_OOO,P274K_11QL_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1E503O_3ZO7_F0002_F_045
-- **成套圖板**：[![Oversize 上身＋修身下身](outfit-boards/w-slim-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-slim-01.jpg)
+- **點解啱偏瘦**：偏瘦用 Oversize 連帽加體積，內搭白裇做出層次，下身合身長褲收比例。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=P400I_1XV2_F0009_S_OOO,134734_6103_F0AK9_S_OOO,P274K_11QL_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1E503O_3ZO7_F0002_F_045
+- **成套圖板**：[![Oversize 連帽層次](outfit-boards/w-slim-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-slim-01.jpg)
 - **單品**：
-  - `134734_6103_F0AK9_S_OOO`　寶石胸針棉質抓毛連帽上衣　大理石灰色　（成衣）　版型：Oversize
-  - `P274K_11QL_F0002_S_OOO`　彈性機能性面料長褲　黑色　（成衣）　版型：合身
+  - `P400I_1XV2_F0009_S_OOO`　府綢恤衫　白色　（上身）　版型：男式剪裁（女裝）
+  - `134734_6103_F0AK9_S_OOO`　寶石胸針棉質抓毛連帽上衣　大理石灰色　（外套／外層）　版型：Oversize
+  - `P274K_11QL_F0002_S_OOO`　彈性機能性面料長褲　黑色　（下身）　版型：合身
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
   - `1E503O_3ZO7_F0002_F_045`　網布及絨面皮革運動鞋　黑色　（鞋）
 
-#### 方形寬膊利落白 T
+#### 寬膊 T＋牛仔短褸
 
-- **點解啱偏瘦**：方形寬膊版有肩線，幫偏瘦身形撑開肩膊；配短褲同樂福鞋，挺直有氣勢。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=3569B_18QZ_F0009_S_OOO,P203K_1XMY_F0480_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
-- **成套圖板**：[![方形寬膊利落白 T](outfit-boards/w-slim-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-slim-02.jpg)
+- **點解啱偏瘦**：寬膊白 T 撑肩線，再加牛仔短褸做出 make Matter 層次；短褲＋樂福鞋利落。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=3569B_18QZ_F0009_S_OOO,GFB279_13Z6_F0BAN_S_212,P203K_1XMY_F0480_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
+- **成套圖板**：[![寬膊 T＋牛仔短褸](outfit-boards/w-slim-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-slim-02.jpg)
 - **單品**：
-  - `3569B_18QZ_F0009_S_OOO`　棉質針織布 T 恤　白色　（成衣）　版型：方形寬膊
-  - `P203K_1XMY_F0480_S_OOO`　輕羊毛百慕達短褲　石板灰　（成衣）　版型：男式剪裁（女裝）
+  - `3569B_18QZ_F0009_S_OOO`　棉質針織布 T 恤　白色　（上身）　版型：方形寬膊
+  - `GFB279_13Z6_F0BAN_S_212`　有機牛仔布短褸　中藍色　（外套／外層）　版型：寬鬆
+  - `P203K_1XMY_F0480_S_OOO`　輕羊毛百慕達短褲　石板灰　（下身）　版型：男式剪裁（女裝）
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
   - `1D051O_070_F0002_F_010`　仿古皮革樂福鞋　黑色　（鞋）
 
-#### 合身針織見客黑白
+#### 合身針織＋拉鍊連帽
 
-- **點解啱偏瘦**：偏瘦都可以走合身路線：羅紋背心貼身乾淨，配男式剪裁長褲同短外套，辦公室好用。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=39546X_10Z0_F0009_S_222,P249J_1XMY_F0002_S_OOO,138651_17XE_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1F653O_A21_F0002_F_010
-- **成套圖板**：[![合身針織見客黑白](outfit-boards/w-slim-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-slim-03.jpg)
+- **點解啱偏瘦**：合身羅紋背心乾淨，外加拉鍊連帽外套增加層次；男式剪裁長褲見客好用。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=39546X_10Z0_F0009_S_222,138651_17XE_F0002_S_OOO,P249J_1XMY_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1F653O_A21_F0002_F_010
+- **成套圖板**：[![合身針織＋拉鍊連帽](outfit-boards/w-slim-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-slim-03.jpg)
 - **單品**：
-  - `39546X_10Z0_F0009_S_222`　羅紋針織平織布背心　白色　（成衣）　版型：合身
-  - `P249J_1XMY_F0002_S_OOO`　輕盈羊毛長褲　黑色　（成衣）　版型：男式剪裁（女裝）
-  - `138651_17XE_F0002_S_OOO`　雙面可穿針織拉鍊連帽外套　黑色　（成衣）　版型：直筒／經典
+  - `39546X_10Z0_F0009_S_222`　羅紋針織平織布背心　白色　（上身）　版型：合身
+  - `138651_17XE_F0002_S_OOO`　雙面可穿針織拉鍊連帽外套　黑色　（外套／外層）　版型：直筒／經典
+  - `P249J_1XMY_F0002_S_OOO`　輕盈羊毛長褲　黑色　（下身）　版型：男式剪裁（女裝）
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
   - `1F653O_A21_F0002_F_010`　皮革芭蕾舞鞋　黑色　（鞋）
 
 ### 中等
 
-#### 直筒經典藍色調
+#### 藍調衛衣＋束腰外套
 
-- **點解啱中等**：中等身形最啱直筒／經典：藍衛衣配寬鬆長裙，線條順、唔挑身材、日常易襯。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=135737_19IC_F0D33_S_OOO,21H052_1WQ9_F0AA7_S_OOO,1BA426_2CYR_F05GU_V_MOO,1E503O_3ZO7_F0002_F_045
-- **成套圖板**：[![直筒經典藍色調](outfit-boards/w-mid-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-01.jpg)
+- **點解啱中等**：直筒藍衛衣配同色調束腰外套同寬鬆長裙，層次清楚又唔挑身材。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=135737_19IC_F0D33_S_OOO,292385_1WQ9_F0AA7_S_OOO,21H052_1WQ9_F0AA7_S_OOO,1BA426_2CYR_F05GU_V_MOO,1E503O_3ZO7_F0002_F_045
+- **成套圖板**：[![藍調衛衣＋束腰外套](outfit-boards/w-mid-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-01.jpg)
 - **單品**：
-  - `135737_19IC_F0D33_S_OOO`　棉質抓毛V領長袖衛衣　航空雜色　（成衣）　版型：直筒／經典
-  - `21H052_1WQ9_F0AA7_S_OOO`　輕巧 Re-Nylon 長裙　藍色　（成衣）　版型：寬鬆
+  - `135737_19IC_F0D33_S_OOO`　棉質抓毛V領長袖衛衣　航空雜色　（上身）　版型：直筒／經典
+  - `292385_1WQ9_F0AA7_S_OOO`　輕盈 Re-Nylon 束腰外套　藍色　（外套／外層）
+  - `21H052_1WQ9_F0AA7_S_OOO`　輕巧 Re-Nylon 長裙　藍色　（下身）　版型：寬鬆
   - `1BA426_2CYR_F05GU_V_MOO`　Prada Bonnie 中號皮革手袋　航空藍色　（袋）
   - `1E503O_3ZO7_F0002_F_045`　網布及絨面皮革運動鞋　黑色　（鞋）
 
-#### 男式剪裁白裇有型
+#### 白裇＋駝背心層次
 
-- **點解啱中等**：直筒／經典同男式剪裁對中等身形最穩陣；白裇配黑裙同羊絨背心，見客有態度。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=P400I_1XV2_F0009_S_OOO,21H057_1WQ8_F0002_S_OOO,P29C50_6978_F0040_S_OOO,1BA433_2CYR_F0002_V_MOM
-- **成套圖板**：[![男式剪裁白裇有型](outfit-boards/w-mid-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-02.jpg)
+- **點解啱中等**：白裇做底，方形寬膊羊絨背心做中層結構，再配黑裙；中等身形最穩。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=P400I_1XV2_F0009_S_OOO,P29C50_6978_F0040_S_OOO,21H057_1WQ8_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
+- **成套圖板**：[![白裇＋駝背心層次](outfit-boards/w-mid-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-02.jpg)
 - **單品**：
-  - `P400I_1XV2_F0009_S_OOO`　府綢恤衫　白色　（成衣）　版型：男式剪裁（女裝）
-  - `21H057_1WQ8_F0002_S_OOO`　Re-Nylon 半身裙　黑色　（成衣）　版型：寬鬆
-  - `P29C50_6978_F0040_S_OOO`　羊絨背心　駝色　（成衣）　版型：方形寬膊
+  - `P400I_1XV2_F0009_S_OOO`　府綢恤衫　白色　（上身）　版型：男式剪裁（女裝）
+  - `P29C50_6978_F0040_S_OOO`　羊絨背心　駝色　（外套／外層）　版型：方形寬膊
+  - `21H057_1WQ8_F0002_S_OOO`　Re-Nylon 半身裙　黑色　（下身）　版型：寬鬆
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
+  - `1D051O_070_F0002_F_010`　仿古皮革樂福鞋　黑色　（鞋）
 
-#### 週末寬鬆 Polo
+#### 週末 Polo＋牛仔短褸
 
-- **點解啱中等**：中等身形寬鬆 Polo 唔會太大唔會太貼；配牛仔短裙同波鞋，週末輕鬆有質感。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=39666R_19SJ_F0BJO_S_OOO,GFD191_19VI_F0008_S_OOO,1BA426_2CYR_F05GU_V_MOO,1E503O_3ZO7_F0002_F_045
-- **成套圖板**：[![週末寬鬆 Polo](outfit-boards/w-mid-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-03.jpg)
+- **點解啱中等**：寬鬆 Polo 配牛仔短褸同迷你裙，週末層次夠、質感夠。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=39666R_19SJ_F0BJO_S_OOO,GFB279_13Z6_F0BAN_S_212,GFD191_19VI_F0008_S_OOO,1BA426_2CYR_F05GU_V_MOO,1E503O_3ZO7_F0002_F_045
+- **成套圖板**：[![週末 Polo＋牛仔短褸](outfit-boards/w-mid-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-03.jpg)
 - **單品**：
-  - `39666R_19SJ_F0BJO_S_OOO`　條紋珠地呢 Polo 衫　白色/皇家藍　（成衣）　版型：寬鬆
-  - `GFD191_19VI_F0008_S_OOO`　牛仔迷你裙　藍色　（成衣）　版型：直筒／經典
+  - `39666R_19SJ_F0BJO_S_OOO`　條紋珠地呢 Polo 衫　白色/皇家藍　（上身）　版型：寬鬆
+  - `GFB279_13Z6_F0BAN_S_212`　有機牛仔布短褸　中藍色　（外套／外層）　版型：寬鬆
+  - `GFD191_19VI_F0008_S_OOO`　牛仔迷你裙　藍色　（下身）　版型：直筒／經典
   - `1BA426_2CYR_F05GU_V_MOO`　Prada Bonnie 中號皮革手袋　航空藍色　（袋）
   - `1E503O_3ZO7_F0002_F_045`　網布及絨面皮革運動鞋　黑色　（鞋）
 
-#### 晚宴黑連身裙
+#### 晚宴黑裙＋雨衣層
 
-- **點解啱中等**：中等身形着寬鬆迷你連身裙比例自然；一襲黑裙配手袋同舞鞋，酒會即時得體。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=230739_1WQ8_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1F653O_A21_F0002_F_010
-- **成套圖板**：[![晚宴黑連身裙](outfit-boards/w-mid-04.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-04.jpg)
+- **點解啱中等**：黑迷你裙做主軸，外披深色雨衣加氣勢同層次；手袋＋舞鞋收工晚宴。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=230739_1WQ8_F0002_S_OOO,292285_1WQ8_F0003_S_OOO,1BA433_2CYR_F0002_V_MOM,1F653O_A21_F0002_F_010
+- **成套圖板**：[![晚宴黑裙＋雨衣層](outfit-boards/w-mid-04.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-mid-04.jpg)
 - **單品**：
-  - `230739_1WQ8_F0002_S_OOO`　Re-Nylon 迷你連身裙　黑色　（成衣）　版型：寬鬆
+  - `230739_1WQ8_F0002_S_OOO`　Re-Nylon 迷你連身裙　黑色　（連身）　版型：寬鬆
+  - `292285_1WQ8_F0003_S_OOO`　Re-Nylon 雨衣　深棕色　（外套／外層）
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
   - `1F653O_A21_F0002_F_010`　皮革芭蕾舞鞋　黑色　（鞋）
 
 ### 偏豐滿
 
-#### 有肩線結構＋直筒下身
+#### 有肩線背心＋直筒裙層
 
-- **點解啱偏豐滿**：偏豐滿優先有肩線同直筒線條：方形寬膊上身撑結構，下身寬鬆裙遮肉唔貼身。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=P29C50_6978_F0040_S_OOO,21H057_1WQ8_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
-- **成套圖板**：[![有肩線結構＋直筒下身](outfit-boards/w-curvy-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-curvy-01.jpg)
+- **點解啱偏豐滿**：白裇＋有肩線駝背心撑結構，下身寬鬆黑裙遮肉唔貼身；垂直乾淨。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=P400I_1XV2_F0009_S_OOO,P29C50_6978_F0040_S_OOO,21H057_1WQ8_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
+- **成套圖板**：[![有肩線背心＋直筒裙層](outfit-boards/w-curvy-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-curvy-01.jpg)
 - **單品**：
-  - `P29C50_6978_F0040_S_OOO`　羊絨背心　駝色　（成衣）　版型：方形寬膊
-  - `21H057_1WQ8_F0002_S_OOO`　Re-Nylon 半身裙　黑色　（成衣）　版型：寬鬆
+  - `P400I_1XV2_F0009_S_OOO`　府綢恤衫　白色　（上身）　版型：男式剪裁（女裝）
+  - `P29C50_6978_F0040_S_OOO`　羊絨背心　駝色　（外套／外層）　版型：方形寬膊
+  - `21H057_1WQ8_F0002_S_OOO`　Re-Nylon 半身裙　黑色　（下身）　版型：寬鬆
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
   - `1D051O_070_F0002_F_010`　仿古皮革樂福鞋　黑色　（鞋）
 
-#### 深色直筒休閒
+#### 深色衛衣＋Re-Nylon 外套
 
-- **點解啱偏豐滿**：深色直筒衛衣配寬鬆長裙，垂直乾淨線條，視覺拉長；避免貼身合身做主軸。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=134738_1ZCF_F0031_S_OOO,21H052_1WQ9_F0AA7_S_OOO,1BA433_2CYR_F0002_V_MOM,1E503O_3ZO7_F0002_F_045
-- **成套圖板**：[![深色直筒休閒](outfit-boards/w-curvy-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-curvy-02.jpg)
+- **點解啱偏豐滿**：白衛衣做底，黑 Re-Nylon 束腰做外層，配寬鬆長裙；深色垂直線條顯精神。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=134730_19YO_F0009_S_OOO,292348_1WQ8_F0002_S_OOO,21H052_1WQ9_F0AA7_S_OOO,1BA433_2CYR_F0002_V_MOM,1E503O_3ZO7_F0002_F_045
+- **成套圖板**：[![深色衛衣＋Re-Nylon 外套](outfit-boards/w-curvy-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-curvy-02.jpg)
 - **單品**：
-  - `134738_1ZCF_F0031_S_OOO`　針織連帽長袖衛衣　灰色　（成衣）　版型：直筒／經典
-  - `21H052_1WQ9_F0AA7_S_OOO`　輕巧 Re-Nylon 長裙　藍色　（成衣）　版型：寬鬆
+  - `134730_19YO_F0009_S_OOO`　圓領棉質長袖衛衣　白色　（上身）　版型：直筒／經典
+  - `292348_1WQ8_F0002_S_OOO`　Re-Nylon 束腰外套　黑色　（外套／外層）
+  - `21H052_1WQ9_F0AA7_S_OOO`　輕巧 Re-Nylon 長裙　藍色　（下身）　版型：寬鬆
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
   - `1E503O_3ZO7_F0002_F_045`　網布及絨面皮革運動鞋　黑色　（鞋）
 
-#### Nappa 皮外套輕奢
+#### Nappa 皮外套層次
 
-- **點解啱偏豐滿**：皮外套有肩膊線提供結構；內搭直筒長褲同手袋，氣勢夠又唔以貼身合身做主軸。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=58A272_182O_F0002_S_OOO,134730_19YO_F0009_S_OOO,P264J_1XMY_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM
-- **成套圖板**：[![Nappa 皮外套輕奢](outfit-boards/w-curvy-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-curvy-03.jpg)
+- **點解啱偏豐滿**：Nappa 皮外套提供肩膊線，內搭直筒白衛衣同黑長褲；層次有氣勢。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=134730_19YO_F0009_S_OOO,58A272_182O_F0002_S_OOO,P264J_1XMY_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
+- **成套圖板**：[![Nappa 皮外套層次](outfit-boards/w-curvy-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/w-curvy-03.jpg)
 - **單品**：
-  - `58A272_182O_F0002_S_OOO`　納帕軟皮外套　黑色　（成衣）
-  - `134730_19YO_F0009_S_OOO`　圓領棉質長袖衛衣　白色　（成衣）　版型：直筒／經典
-  - `P264J_1XMY_F0002_S_OOO`　輕盈羊毛長褲　黑色　（成衣）　版型：直筒／經典
+  - `134730_19YO_F0009_S_OOO`　圓領棉質長袖衛衣　白色　（上身）　版型：直筒／經典
+  - `58A272_182O_F0002_S_OOO`　納帕軟皮外套　黑色　（外套／外層）
+  - `P264J_1XMY_F0002_S_OOO`　輕盈羊毛長褲　黑色　（下身）　版型：直筒／經典
   - `1BA433_2CYR_F0002_V_MOM`　Prada Bonnie 大號皮革手袋　黑色　（袋）
+  - `1D051O_070_F0002_F_010`　仿古皮革樂福鞋　黑色　（鞋）
 
 ## 男裝
 
 ### 偏瘦
 
-#### Oversize 街頭輕奢
+#### Oversize T＋束腰外套
 
-- **點解啱偏瘦**：偏瘦用 Oversize 長袖 T 增加體積，配直筒褲同波鞋，唔會顯得單薄。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJL45C_60DR_F0009_S_OOO,SPH597_60DL_F0002_S_OOO,UJL58C_11OQ_F0002_S_OOO,2EE364_038_F0633_F_D001
-- **成套圖板**：[![Oversize 街頭輕奢](outfit-boards/m-slim-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-slim-01.jpg)
+- **點解啱偏瘦**：Oversize 長袖 T 加體積，外加方形寬膊束腰外套做出街頭層次。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJL45C_60DR_F0009_S_OOO,UJL58C_11OQ_F0002_S_OOO,SPH597_60DL_F0002_S_OOO,2EE364_038_F0633_F_D001,2NF001_R064_F0002
+- **成套圖板**：[![Oversize T＋束腰外套](outfit-boards/m-slim-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-slim-01.jpg)
 - **單品**：
-  - `UJL45C_60DR_F0009_S_OOO`　長袖棉質 T 恤　白色　（成衣）　版型：Oversize
-  - `SPH597_60DL_F0002_S_OOO`　棉質長褲　黑色　（成衣）　版型：直筒／經典
-  - `UJL58C_11OQ_F0002_S_OOO`　機能性棉質束腰外套　黑色　（成衣）　版型：方形寬膊
+  - `UJL45C_60DR_F0009_S_OOO`　長袖棉質 T 恤　白色　（上身）　版型：Oversize
+  - `UJL58C_11OQ_F0002_S_OOO`　機能性棉質束腰外套　黑色　（外套／外層）　版型：方形寬膊
+  - `SPH597_60DL_F0002_S_OOO`　棉質長褲　黑色　（下身）　版型：直筒／經典
   - `2EE364_038_F0633_F_D001`　Downtown 納帕軟皮運動鞋　黑色　（鞋）
+  - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
-#### 合身針織見客
+#### 合身針織＋西裝外套
 
-- **點解啱偏瘦**：偏瘦走合身針織亦好睇：貼身乾淨配合身長褲同樂福鞋，秋冬見客利落。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UMB049_1W4X_F0003_S_WMO,SPE12_11QL_F0002_S_202,2DA132_055_F0002_F_X000,2NF001_R064_F0002
-- **成套圖板**：[![合身針織見客](outfit-boards/m-slim-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-slim-02.jpg)
+- **點解啱偏瘦**：合身針織貼身乾淨，外加西裝外套加層；合身長褲見客利落。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UMB049_1W4X_F0003_S_WMO,UAF420_D39_F0002_S_152,SPE12_11QL_F0002_S_202,2DA132_055_F0002_F_X000,2NF001_R064_F0002
+- **成套圖板**：[![合身針織＋西裝外套](outfit-boards/m-slim-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-slim-02.jpg)
 - **單品**：
-  - `UMB049_1W4X_F0003_S_WMO`　羊毛毛衣　深棕色　（成衣）　版型：合身
-  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（成衣）　版型：合身
+  - `UMB049_1W4X_F0003_S_WMO`　羊毛毛衣　深棕色　（上身）　版型：合身
+  - `UAF420_D39_F0002_S_152`　羊毛混安哥拉山羊毛單排扣外套　黑色　（外套／外層）　版型：合身
+  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（下身）　版型：合身
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
-#### 方形寬膊牛仔裇
+#### 牛仔裇＋夾棉束腰
 
-- **點解啱偏瘦**：方形寬膊青年布裇撑肩線，幫偏瘦身形加寬度；配牛仔褲同波鞋，輕鬆入門。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=GEC121_19XK_F0008_S_OOO,GEP474_60BX_F0008_S_OOO,2EE364_038_F0633_F_D001,2NF001_R064_F0002
-- **成套圖板**：[![方形寬膊牛仔裇](outfit-boards/m-slim-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-slim-03.jpg)
+- **點解啱偏瘦**：牛仔裇做中層，夾棉牛仔束腰做外層，配寬鬆牛仔褲；肩線幫偏瘦加寬。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=GEC121_19XK_F0008_S_OOO,GEB344_60BW_F0008_S_OOO,GEP474_60BX_F0008_S_OOO,2EE364_038_F0633_F_D001,2NF001_R064_F0002
+- **成套圖板**：[![牛仔裇＋夾棉束腰](outfit-boards/m-slim-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-slim-03.jpg)
 - **單品**：
-  - `GEC121_19XK_F0008_S_OOO`　青年布恤衫　藍色　（成衣）　版型：方形寬膊
-  - `GEP474_60BX_F0008_S_OOO`　五口袋牛仔褲　藍色　（成衣）　版型：寬鬆
+  - `GEC121_19XK_F0008_S_OOO`　青年布恤衫　藍色　（上身）　版型：方形寬膊
+  - `GEB344_60BW_F0008_S_OOO`　牛仔布夾棉束腰外套　藍色　（外套／外層）　版型：方形寬膊
+  - `GEP474_60BX_F0008_S_OOO`　五口袋牛仔褲　藍色　（下身）　版型：寬鬆
   - `2EE364_038_F0633_F_D001`　Downtown 納帕軟皮運動鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
 ### 中等
 
-#### 辦公室合身黑白
+#### 辦公室合身層次
 
-- **點解啱中等**：中等身形合身裇衫＋合身長褲最穩；黑白見客得體，百搭唔出錯。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UCM608_10HT_F0002_S_OOO,SPE12_11QL_F0002_S_202,UGI552_6116_F0480_S_LMO,2DA132_055_F0002_F_X000
-- **成套圖板**：[![辦公室合身黑白](outfit-boards/m-mid-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-01.jpg)
+- **點解啱中等**：合身黑裇＋羊毛單排扣外套＋合身長褲，辦公室層次穩陣。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UCM608_10HT_F0002_S_OOO,UGI552_6116_F0480_S_LMO,SPE12_11QL_F0002_S_202,2DA132_055_F0002_F_X000,2NF001_R064_F0002
+- **成套圖板**：[![辦公室合身層次](outfit-boards/m-mid-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-01.jpg)
 - **單品**：
-  - `UCM608_10HT_F0002_S_OOO`　彈性棉質恤衫　黑色　（成衣）　版型：合身
-  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（成衣）　版型：合身
-  - `UGI552_6116_F0480_S_LMO`　羊毛單排扣外套　石板灰　（成衣）　版型：直筒／經典
+  - `UCM608_10HT_F0002_S_OOO`　彈性棉質恤衫　黑色　（上身）　版型：合身
+  - `UGI552_6116_F0480_S_LMO`　羊毛單排扣外套　石板灰　（外套／外層）　版型：直筒／經典
+  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（下身）　版型：合身
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
+  - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
-#### 週末 Polo 休閒
+#### 週末 Polo＋Re-Nylon 外套
 
-- **點解啱中等**：直筒／經典同合身褲對中等身形最易着；Polo 配黑褲同波鞋，有質感唔正式。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJL72B_1868_F0RXG_S_WM1,SPE12_11QL_F0002_S_202,2EE364_038_F0633_F_D001,2NF001_R064_F0002
-- **成套圖板**：[![週末 Polo 休閒](outfit-boards/m-mid-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-02.jpg)
+- **點解啱中等**：Polo 配 Re-Nylon 束腰外套同合身黑褲，週末有質感層次。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJL72B_1868_F0RXG_S_WM1,SGB684_1WQ8_F0002_S_OOO,SPE12_11QL_F0002_S_202,2EE364_038_F0633_F_D001,2NF001_R064_F0002
+- **成套圖板**：[![週末 Polo＋Re-Nylon 外套](outfit-boards/m-mid-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-02.jpg)
 - **單品**：
-  - `UJL72B_1868_F0RXG_S_WM1`　棉質 Polo 衫　灰色/白色　（成衣）　版型：方形寬膊
-  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（成衣）　版型：合身
+  - `UJL72B_1868_F0RXG_S_WM1`　棉質 Polo 衫　灰色/白色　（上身）　版型：方形寬膊
+  - `SGB684_1WQ8_F0002_S_OOO`　Re-Nylon 束腰外套　黑色　（外套／外層）
+  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（下身）　版型：合身
   - `2EE364_038_F0633_F_D001`　Downtown 納帕軟皮運動鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
-#### 經典白裇晚宴感
+#### 白裇晚宴西裝層
 
-- **點解啱中等**：中等身形着直筒白裇配黑西裝最經典；晚宴／正式場合直接用呢套講。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UCN596_10IV_F0009_S_OOO,UAF420_D39_F0002_S_152,2DA132_055_F0002_F_X000
-- **成套圖板**：[![經典白裇晚宴感](outfit-boards/m-mid-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-03.jpg)
+- **點解啱中等**：白裇＋黑色西裝外套＋合身長褲，晚宴／正式層次經典。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UCN596_10IV_F0009_S_OOO,UAF420_D39_F0002_S_152,SPE12_11QL_F0002_S_202,2DA132_055_F0002_F_X000
+- **成套圖板**：[![白裇晚宴西裝層](outfit-boards/m-mid-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-03.jpg)
 - **單品**：
-  - `UCN596_10IV_F0009_S_OOO`　棉質恤衫　白色　（成衣）　版型：直筒／經典
-  - `UAF420_D39_F0002_S_152`　羊毛混安哥拉山羊毛單排扣外套　黑色　（成衣）　版型：合身
+  - `UCN596_10IV_F0009_S_OOO`　棉質恤衫　白色　（上身）　版型：直筒／經典
+  - `UAF420_D39_F0002_S_152`　羊毛混安哥拉山羊毛單排扣外套　黑色　（外套／外層）　版型：合身
+  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（下身）　版型：合身
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
 
-#### 皮外套輕奢氣勢
+#### 皮外套＋合身 Polo
 
-- **點解啱中等**：中等身形着皮外套比例自然；內搭合身黑褲，好賣又有氣勢。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJN444_1867_F0002_S_WM3,SPE12_11QL_F0002_S_202,UPW606_18OK_F0002_S_OOO,2DA132_055_F0002_F_X000
-- **成套圖板**：[![皮外套輕奢氣勢](outfit-boards/m-mid-04.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-04.jpg)
+- **點解啱中等**：合身黑 Polo 做底，Nappa 皮外套做外層，氣勢同層次一次過。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJN444_1867_F0002_S_WM3,UPW606_18OK_F0002_S_OOO,SPE12_11QL_F0002_S_202,2DA132_055_F0002_F_X000,2NF001_R064_F0002
+- **成套圖板**：[![皮外套＋合身 Polo](outfit-boards/m-mid-04.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-mid-04.jpg)
 - **單品**：
-  - `UJN444_1867_F0002_S_WM3`　珠地Polo衫　黑色　（成衣）　版型：合身
-  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（成衣）　版型：合身
-  - `UPW606_18OK_F0002_S_OOO`　納帕軟皮外套　黑色　（成衣）
+  - `UJN444_1867_F0002_S_WM3`　珠地Polo衫　黑色　（上身）　版型：合身
+  - `UPW606_18OK_F0002_S_OOO`　納帕軟皮外套　黑色　（外套／外層）
+  - `SPE12_11QL_F0002_S_202`　高科技彈性長褲　黑色　（下身）　版型：合身
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
+  - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
 ### 偏豐滿
 
-#### 直筒經典深色層次
+#### 直筒裇＋Re-Nylon 層次
 
-- **點解啱偏豐滿**：偏豐滿優先直筒／經典同適度寬鬆：深色層次垂直乾淨，避免貼身合身做主軸。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=GEC115_18PF_F0E1Y_S_OOO,GEP272_6287_F0ADE_S_182,2DA132_055_F0002_F_X000,2NF001_R064_F0002
-- **成套圖板**：[![直筒經典深色層次](outfit-boards/m-curvy-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-curvy-01.jpg)
+- **點解啱偏豐滿**：直筒裇＋黑 Re-Nylon 束腰＋寬鬆長褲，深色層次垂直乾淨，唔以貼身做主軸。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=GEC115_18PF_F0E1Y_S_OOO,SGB684_1WQ8_F0002_S_OOO,GEP272_6287_F0ADE_S_182,2DA132_055_F0002_F_X000,2NF001_R064_F0002
+- **成套圖板**：[![直筒裇＋Re-Nylon 層次](outfit-boards/m-curvy-01.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-curvy-01.jpg)
 - **單品**：
-  - `GEC115_18PF_F0E1Y_S_OOO`　華達呢裇衫　藍灰色　（成衣）　版型：直筒／經典
-  - `GEP272_6287_F0ADE_S_182`　科技帆布長褲　棕色　（成衣）　版型：寬鬆
+  - `GEC115_18PF_F0E1Y_S_OOO`　華達呢裇衫　藍灰色　（上身）　版型：直筒／經典
+  - `SGB684_1WQ8_F0002_S_OOO`　Re-Nylon 束腰外套　黑色　（外套／外層）
+  - `GEP272_6287_F0ADE_S_182`　科技帆布長褲　棕色　（下身）　版型：寬鬆
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
-#### 有肩線牛仔外套
+#### 有肩線牛仔外套層
 
-- **點解啱偏豐滿**：有肩線結構嘅牛仔束腰外套帮身形更挺；內搭深色適度寬鬆褲，穩陣大方。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=GEB316_6286_F0GPR_S_OOO,GEP432_142D_F04OZ_S_OOO,2EE364_038_F0633_F_D001,2NF001_R064_F0002
-- **成套圖板**：[![有肩線牛仔外套](outfit-boards/m-curvy-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-curvy-02.jpg)
+- **點解啱偏豐滿**：Oversize 白 T 做底，有肩線牛仔束腰做外層，配深色寬鬆牛仔褲。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJL45C_60DR_F0009_S_OOO,GEB316_6286_F0GPR_S_OOO,GEP432_142D_F04OZ_S_OOO,2EE364_038_F0633_F_D001,2NF001_R064_F0002
+- **成套圖板**：[![有肩線牛仔外套層](outfit-boards/m-curvy-02.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-curvy-02.jpg)
 - **單品**：
-  - `GEB316_6286_F0GPR_S_OOO`　牛仔束腰外套　深綠色　（成衣）　版型：直筒／經典
-  - `GEP432_142D_F04OZ_S_OOO`　五口袋牛仔褲　黑曜石色　（成衣）　版型：寬鬆
+  - `UJL45C_60DR_F0009_S_OOO`　長袖棉質 T 恤　白色　（上身）　版型：Oversize
+  - `GEB316_6286_F0GPR_S_OOO`　牛仔束腰外套　深綠色　（外套／外層）　版型：直筒／經典
+  - `GEP432_142D_F04OZ_S_OOO`　五口袋牛仔褲　黑曜石色　（下身）　版型：寬鬆
   - `2EE364_038_F0633_F_D001`　Downtown 納帕軟皮運動鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
 
-#### 適度寬鬆針織層次
+#### 針織＋牛仔束腰層次
 
-- **點解啱偏豐滿**：適度寬鬆／直筒針織留呼吸感，配深色長褲同樂福鞋；色調統一顯精神。
-- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UMB049_1W4X_F0003_S_WMO,GEP272_6287_F0ADE_S_182,2DA132_055_F0002_F_X000,2NF001_R064_F0002
-- **成套圖板**：[![適度寬鬆針織層次](outfit-boards/m-curvy-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-curvy-03.jpg)
+- **點解啱偏豐滿**：深色針織＋棕色牛仔束腰＋寬鬆長褲，適度呼吸感同統一色調。
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UMB049_1W4X_F0003_S_WMO,GEB335_6287_F0ADE_S_OOO,GEP272_6287_F0ADE_S_182,2DA132_055_F0002_F_X000,2NF001_R064_F0002
+- **成套圖板**：[![針織＋牛仔束腰層次](outfit-boards/m-curvy-03.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/m-curvy-03.jpg)
 - **單品**：
-  - `UMB049_1W4X_F0003_S_WMO`　羊毛毛衣　深棕色　（成衣）　版型：合身
-  - `GEP272_6287_F0ADE_S_182`　科技帆布長褲　棕色　（成衣）　版型：寬鬆
+  - `UMB049_1W4X_F0003_S_WMO`　羊毛毛衣　深棕色　（上身）　版型：合身
+  - `GEB335_6287_F0ADE_S_OOO`　牛仔束腰外套　棕色　（外套／外層）　版型：直筒／經典
+  - `GEP272_6287_F0ADE_S_182`　科技帆布長褲　棕色　（下身）　版型：寬鬆
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
-
