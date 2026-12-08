@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prada 目錄</title><link rel="stylesheet" href="style.css?v=12"></head><body>
+<title>Prada 目錄</title><link rel="stylesheet" href="style.css?v=13"></head><body>
 <header>
 <h1 id="pageTitle">PRADA 目錄</h1>
 <div class="gender" id="gender">
@@ -83,7 +83,7 @@ const COLOR_REST=[
 ];
 const COLOR_HEX={};
 [...COLOR_ORDER,...COLOR_REST].forEach((c,i)=>{COLOR_HEX[c.group]=c.hex; COLOR_RANK[c.group]=i;});
-const DATA_VER='20261208v12';
+const DATA_VER='20261208v13';
 let ALL=[],P=[],gender='women',dept='bags',tab='',matCat='',leatherType='',bottomLen='',shoeSize='',sel=new Set(JSON.parse(localStorage.getItem('sel')||'[]'));
 const $=id=>document.getElementById(id),fmt=n=>'HK$ '+n.toLocaleString('en');
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);

@@ -85,6 +85,74 @@ EST_SLEEVE_CM = 75.0
 SLEEVE_TOLERANCE = 0.10
 
 
+# --- RTW silhouette / fit (Algolia RTWWereability → sales 版型) ---
+FIT_ZH = {
+    "ASCIUTTA": "合身",
+    "SLIM": "合身",
+    "SLIM FIT": "合身",
+    "STRETTA": "合身",
+    "ADERENTE": "合身",
+    "TIGHT FIT": "合身",
+    "AVVITATA": "合身",
+    "CLASSIC FIT": "直筒／經典",
+    "CLASSICA": "直筒／經典",
+    "REGULAR FIT": "直筒／經典",
+    "DRITTA": "直筒／經典",
+    "BOXY": "方形寬膊",
+    "AMPIA": "寬鬆",
+    "LOOSE FIT": "寬鬆",
+    "OVER": "Oversize",
+    "MASCHILE": "男式剪裁（女裝）",
+    "MAN'S FIT": "男式剪裁（女裝）",
+    "CHEMISIER": "裇衫裙式",
+}
+
+
+def normalize_fit_code(raw):
+    if raw is None:
+        return None
+    if isinstance(raw, dict):
+        raw = raw.get("Label") or raw.get("Code") or raw.get("en_GB") or ""
+    s = str(raw).strip()
+    if not s or s.upper() == "NULL" or s.lower() == "none":
+        return None
+    return s.upper() if s.upper() in FIT_ZH else s
+
+
+def fit_from_name(name_en):
+    """Light name hints only when official fit missing; never aggressive guess."""
+    n = (name_en or "").lower()
+    if re.search(r"\boversized\b|\boversize\b", n):
+        return "OVER", "Oversize"
+    if re.search(r"\bslim\b", n):
+        return "SLIM", "合身"
+    return None, "未標"
+
+
+def map_fit(raw, name_en=""):
+    code = normalize_fit_code(raw)
+    if code:
+        # Prefer exact / upper key
+        zh = FIT_ZH.get(code) or FIT_ZH.get(code.upper())
+        if zh:
+            return code if code in FIT_ZH else code.upper(), zh
+        # Title-case variants already uppercased above for known keys
+        for k, v in FIT_ZH.items():
+            if k.upper() == code.upper():
+                return k, v
+        return code, "未標"
+    hint_code, hint_zh = fit_from_name(name_en)
+    return hint_code, hint_zh
+
+
+def commodity_label(h):
+    cc = h.get("CommodityClass")
+    if isinstance(cc, dict):
+        return cc.get("Label") or cc.get("Code")
+    return cc
+
+
+
 def dim(h):
     p = [h.get(k) for k in ("ProductWidth", "ProductHeight", "ProductLength")]
     if all(x and x.get("Value") for x in p):
@@ -690,6 +758,10 @@ def build_product(h, gender, department, sub_map, default_sub_zh, ow_map=None):
     else:
         raise ValueError(department)
 
+    fit_code, fit_zh = (None, None)
+    if department == "rtw":
+        fit_code, fit_zh = map_fit(h.get("RTWWereability"), name_en)
+
     imgs = h.get("Images") or {}
     plp = imgs.get("PLPBKG") or ""
     image = (plp + "/_jcr_content/renditions/cq5dam.web.hebebed.800.800.jpg") if plp else ""
@@ -734,6 +806,9 @@ def build_product(h, gender, department, sub_map, default_sub_zh, ow_map=None):
         image2=imgs.get("HoverBKG"),
         url=url,
         availability=h.get("Availability"),
+        commodity_class=commodity_label(h) if department == "rtw" else None,
+        fit=(fit_code if department == "rtw" else None),
+        fit_zh=(fit_zh if department == "rtw" else None),
     )
 
 
@@ -796,6 +871,9 @@ def main():
             print("  outerwear_length", C.Counter(o["outerwear_length"] for o in ow), "n", len(ow))
             print("  sleeve_type", C.Counter(o["sleeve_type"] for o in built))
             print("  garment_length", C.Counter(o.get("garment_length") for o in built if o.get("garment_length") is not None))
+            print("  fit_zh", C.Counter(o.get("fit_zh") for o in built))
+            shirts = [o for o in built if "shirts" in (o.get("subcats") or []) or o.get("commodity_class") == "CAMICIE"]
+            print("  shirts fit_zh", C.Counter(o.get("fit_zh") for o in shirts), "n", len(shirts))
         if department == "shoes":
             print("  leather", C.Counter(o["leather_type"] for o in built if o["primary_material_category"] == "leather"))
             print("  with sizes", sum(1 for o in built if o["sizes"]))
@@ -807,7 +885,7 @@ def main():
         "men": {d: by_key[f"men_{d}"] for d in ("bags", "rtw", "shoes", "jewelry")},
     }
     payload = {
-        "source": {**source_urls, "ui": "gender-departments-v12"},
+        "source": {**source_urls, "ui": "gender-departments-v13"},
         "fetched": date.today().isoformat(),
         "count": len(out),
         "counts": counts,
