@@ -265,3 +265,25 @@
   - `GEP272_6287_F0ADE_S_182`　科技帆布長褲　棕色　（下身）　版型：寬鬆
   - `2DA132_055_F0002_F_X000`　拋光皮革樂福鞋　黑色　（鞋）
   - `2NF001_R064_F0002`　Re-Nylon 與 Saffiano 皮革化妝袋　黑色　（袋）
+
+## 上身示意＋原本 product 圖（對照）
+
+每組兩張：第一張係無人面上身示意，第二張係同一套嘅原本 Prada 官網 product 圖（冇修改，按 上身→外層→下身→袋→鞋 排）。
+
+### 1）女裝 · 偏瘦 · 寬膊 T＋牛仔短褸
+
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=3569B_18QZ_F0009_S_OOO,GFB279_13Z6_F0BAN_S_212,P203K_1XMY_F0480_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
+- **上身示意**：[![上身示意](outfit-boards/pair-01-worn.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/pair-01-worn.jpg)
+- **原本 product 圖**：[![原本 product 圖](outfit-boards/pair-01-products.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/pair-01-products.jpg)
+
+### 2）女裝 · 偏豐滿 · Nappa 皮外套層次
+
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=134730_19YO_F0009_S_OOO,58A272_182O_F0002_S_OOO,P264J_1XMY_F0002_S_OOO,1BA433_2CYR_F0002_V_MOM,1D051O_070_F0002_F_010
+- **上身示意**：[![上身示意](outfit-boards/pair-02-worn.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/pair-02-worn.jpg)
+- **原本 product 圖**：[![原本 product 圖](outfit-boards/pair-02-products.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/pair-02-products.jpg)
+
+### 3）男裝 · 中等 · 皮外套＋合身 Polo
+
+- **分享連結**：https://hohoho1590.github.io/prada-catalog/share.html?ids=UJN444_1867_F0002_S_WM3,UPW606_18OK_F0002_S_OOO,SPE12_11QL_F0002_S_202,2NF001_R064_F0002,2DA132_055_F0002_F_X000
+- **上身示意**：[![上身示意](outfit-boards/pair-03-worn.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/pair-03-worn.jpg)
+- **原本 product 圖**：[![原本 product 圖](outfit-boards/pair-03-products.jpg)](https://hohoho1590.github.io/prada-catalog/outfit-boards/pair-03-products.jpg)
